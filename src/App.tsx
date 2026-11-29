@@ -29,6 +29,10 @@ function App() {
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState(() => sessionStorage.getItem('oneroom-name') || 'Участник');
   const [editName, setEditName] = useState(false);
+  const isDesktop = window.location.protocol === 'file:';
+  const inviteLink = isDesktop
+    ? 'https://github.com/iskakbaizyrahmanov-ui/webrtc-interview/releases/latest'
+    : window.location.href;
 
   useEffect(() => {
     if (localVideo.current) localVideo.current.srcObject = call.localStream;
@@ -39,12 +43,12 @@ function App() {
 
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(inviteLink);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopied(false);
-      window.prompt('Скопируй ссылку для собеседника:', window.location.href);
+      window.prompt('Скопируй ссылку для собеседника:', inviteLink);
     }
   }
 
@@ -75,7 +79,7 @@ function App() {
           <div className="hero-main">
             <div className="eyebrow"><Sparkles size={14} /> ONE-ON-ONE INTERVIEW</div>
             <h1>Встречи, которые <span>имеют значение.</span></h1>
-            <p>Видеосвязь один на один прямо в браузере. Без установки приложений — только ты и твой собеседник.</p>
+            <p>Видеосвязь один на один в браузере и отдельном Windows-приложении — только ты и твой собеседник.</p>
           </div>
           <div className="hero-side">
             <span className="hero-icon"><ShieldCheck size={19} /></span>
@@ -139,9 +143,9 @@ function App() {
 
         <section className="bottom-grid">
           <div className="info-card">
-            <div className="card-heading"><span className="card-icon violet"><Link2 size={19} /></span><div><h3>Пригласить собеседника</h3><p>Отправь ссылку второму участнику</p></div></div>
-            <div className="share-row"><span className="link-text">{window.location.href}</span><button onClick={() => void copyLink()} className={`copy-button ${copied ? 'copied' : ''}`} aria-label="Копировать ссылку">{copied ? <Check size={16}/> : <Clipboard size={16}/>}<span>{copied ? 'Скопировано' : 'Копировать'}</span></button></div>
-            <div className="helper"><span className="helper-bullet" /> Тот же адрес открой во втором окне или на другом устройстве.</div>
+            <div className="card-heading"><span className="card-icon violet"><Link2 size={19} /></span><div><h3>Пригласить собеседника</h3><p>{isDesktop ? 'Отправь ссылку на установщик второму участнику' : 'Отправь ссылку второму участнику'}</p></div></div>
+            <div className="share-row"><span className="link-text">{inviteLink}</span><button onClick={() => void copyLink()} className={`copy-button ${copied ? 'copied' : ''}`} aria-label="Копировать ссылку">{copied ? <Check size={16}/> : <Clipboard size={16}/>}<span>{copied ? 'Скопировано' : 'Копировать'}</span></button></div>
+            <div className="helper"><span className="helper-bullet" /> {isDesktop ? 'Для проверки запусти OneRoom во втором окне или на другом компьютере.' : 'Тот же адрес открой во втором окне или на другом устройстве.'}</div>
           </div>
           <div className="info-card">
             <div className="card-heading"><span className="card-icon blue"><AudioLines size={19} /></span><div><h3>Перед подключением</h3><p>Небольшая проверка оборудования</p></div></div>
